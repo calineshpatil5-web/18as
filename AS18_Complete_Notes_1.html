@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS 18 – Related Party Disclosures | CA Inter</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f0e8;
+  --paper:#fffdf8;
+  --ink:#1a1208;
+  --ink2:#3d3220;
+  --muted:#8a7a60;
+  --border:#e0d5c0;
+  --gold:#c8860a;
+  --gold-light:#fef3dc;
+  --gold-mid:#f5c842;
+  --red:#b91c1c;
+  --red-light:#fef2f2;
+  --teal:#0e7490;
+  --teal-light:#ecfeff;
+  --purple:#6d28d9;
+  --purple-light:#f5f3ff;
+  --green:#15803d;
+  --green-light:#f0fdf4;
+  --blue:#1d4ed8;
+  --blue-light:#eff6ff;
+  --orange:#c2410c;
+  --orange-light:#fff7ed;
+}
+body{
+  background:var(--bg);
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* HEADER */
+.hdr{
+  background:var(--ink);
+  color:#f5f0e8;
+  padding:2.5rem 3rem 2rem;
+  position:relative;
+  overflow:hidden;
+}
+.hdr::after{
+  content:'AS 18';
+  position:absolute;
+  right:-10px; top:-20px;
+  font-family:'Fraunces',serif;
+  font-size:160px;
+  font-weight:900;
+  color:rgba(255,255,255,0.04);
+  pointer-events:none;
+  line-height:1;
+}
+.hdr-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:0.4rem;
+  background:rgba(200,134,10,0.25);
+  border:1px solid rgba(200,134,10,0.5);
+  color:#f5c842;
+  font-size:0.68rem;
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  padding:0.28rem 0.7rem;
+  border-radius:3px;
+  margin-bottom:1rem;
+}
+.hdr h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:900;
+  line-height:1.05;
+  margin-bottom:0.4rem;
+}
+.hdr h1 span{color:var(--gold-mid)}
+.hdr-sub{
+  color:#a09070;
+  font-size:0.85rem;
+  font-weight:400;
+  display:flex;
+  gap:1.5rem;
+  flex-wrap:wrap;
+}
+.hdr-sub b{color:#d4c090}
+
+/* TABS */
+.tabs-bar{
+  background:var(--paper);
+  border-bottom:2px solid var(--border);
+  display:flex;
+  overflow-x:auto;
+  scrollbar-width:none;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{
+  padding:1rem 1.6rem;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.8rem;
+  font-weight:600;
+  color:var(--muted);
+  background:none;
+  border:none;
+  border-bottom:2px solid transparent;
+  margin-bottom:-2px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .18s;
+  letter-spacing:0.02em;
+}
+.tab-btn.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tab-btn:hover:not(.on){color:var(--ink)}
+
+/* CONTENT */
+.content{padding:2rem 2.5rem;max-width:1140px;margin:0 auto}
+.pane{display:none}.pane.on{display:block}
+
+/* SECTION HEADER */
+.sec-hdr{
+  display:flex;
+  align-items:baseline;
+  gap:1rem;
+  margin-bottom:1.5rem;
+  padding-bottom:0.8rem;
+  border-bottom:2px solid var(--border);
+}
+.sec-hdr h2{
+  font-family:'Fraunces',serif;
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--ink);
+}
+.sec-hdr p{color:var(--muted);font-size:0.83rem}
+
+/* CARDS */
+.card{
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.5rem;
+  margin-bottom:1.2rem;
+}
+.card-hdr{
+  font-size:0.68rem;
+  font-weight:700;
+  letter-spacing:0.13em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:1rem;
+  padding-bottom:0.6rem;
+  border-bottom:1px solid var(--border);
+}
+.card-hdr.gold{color:var(--gold)}
+.card-hdr.red{color:var(--red)}
+.card-hdr.teal{color:var(--teal)}
+.card-hdr.purple{color:var(--purple)}
+.card-hdr.green{color:var(--green)}
+.card-hdr.blue{color:var(--blue)}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-bottom:1.2rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.2rem}
+
+/* INFOBOXES */
+.box{
+  border-radius:6px;
+  padding:1rem 1.1rem;
+  margin:0.8rem 0;
+  font-size:0.86rem;
+  line-height:1.65;
+}
+.box-gold{background:var(--gold-light);border-left:4px solid var(--gold);color:var(--ink2)}
+.box-red{background:var(--red-light);border-left:4px solid var(--red);color:var(--ink2)}
+.box-teal{background:var(--teal-light);border-left:4px solid var(--teal);color:var(--ink2)}
+.box-green{background:var(--green-light);border-left:4px solid var(--green);color:var(--ink2)}
+.box-purple{background:var(--purple-light);border-left:4px solid var(--purple);color:var(--ink2)}
+.box-blue{background:var(--blue-light);border-left:4px solid var(--blue);color:var(--ink2)}
+
+/* LIST */
+.ul{list-style:none;padding:0}
+.ul li{
+  display:flex;
+  gap:0.7rem;
+  padding:0.45rem 0;
+  border-bottom:1px solid var(--border);
+  font-size:0.875rem;
+  line-height:1.55;
+}
+.ul li:last-child{border:none}
+.ul li::before{content:'›';color:var(--gold);font-weight:700;flex-shrink:0;font-size:1.1rem;line-height:1.3}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:0.83rem;margin:0.8rem 0}
+.tbl th{
+  background:var(--ink);
+  color:#f5f0e8;
+  padding:0.65rem 0.9rem;
+  text-align:left;
+  font-size:0.71rem;
+  letter-spacing:0.09em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.tbl td{
+  padding:0.6rem 0.9rem;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+  line-height:1.55;
+  background:var(--paper);
+}
+.tbl tr:nth-child(even) td{background:#faf7f0}
+.tbl tr:hover td{background:var(--gold-light)}
+
+/* PILLS */
+.tag{display:inline-block;padding:0.18rem 0.55rem;border-radius:3px;font-size:0.7rem;font-weight:700;letter-spacing:0.05em}
+.tag-gold{background:var(--gold-light);color:var(--gold);border:1px solid #e8c060}
+.tag-red{background:var(--red-light);color:var(--red);border:1px solid #fca5a5}
+.tag-teal{background:var(--teal-light);color:var(--teal);border:1px solid #99f6e4}
+.tag-green{background:var(--green-light);color:var(--green);border:1px solid #86efac}
+.tag-purple{background:var(--purple-light);color:var(--purple);border:1px solid #c4b5fd}
+.tag-gray{background:#f1ebe0;color:var(--muted);border:1px solid var(--border)}
+
+/* INNER TABS (sub-navigation) */
+.inner-nav{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.inner-btn{
+  padding:0.38rem 1rem;
+  font-size:0.76rem;
+  font-weight:600;
+  border-radius:20px;
+  border:1.5px solid var(--border);
+  color:var(--muted);
+  background:var(--paper);
+  cursor:pointer;
+  transition:all .15s;
+}
+.inner-btn.on{background:var(--ink);color:#f5f0e8;border-color:var(--ink)}
+.inner-pane{display:none}.inner-pane.on{display:block}
+
+/* MIND MAP */
+.mm-wrap{
+  background:var(--ink);
+  border-radius:10px;
+  padding:2rem;
+  overflow-x:auto;
+}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column;gap:0}
+.flow-row{display:flex;align-items:flex-start;gap:1rem;padding:0.7rem 0}
+.flow-num{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--gold);
+  color:var(--ink);
+  font-size:0.8rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.flow-content{font-size:0.875rem;line-height:1.55;padding-top:0.35rem}
+.flow-arrow{padding-left:15px;color:var(--border);font-size:1.4rem;line-height:1}
+
+/* PYQ */
+.pyq{
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--paper);
+  margin-bottom:1rem;
+  overflow:hidden;
+}
+.pyq-hdr{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:1.1rem 1.3rem;
+  cursor:pointer;
+  gap:1rem;
+}
+.pyq-hdr:hover{background:var(--gold-light)}
+.pyq-attempt{
+  font-size:0.65rem;font-weight:700;letter-spacing:0.09em;
+  text-transform:uppercase;margin-bottom:0.35rem;
+  display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;
+}
+.pyq-q{font-size:0.875rem;line-height:1.5;font-weight:500;color:var(--ink)}
+.pyq-right{display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem;flex-shrink:0}
+.marks{
+  background:var(--ink);color:#f5f0e8;
+  font-size:0.65rem;font-weight:700;
+  padding:0.22rem 0.55rem;border-radius:3px;white-space:nowrap;
+}
+.arrow-icon{color:var(--muted);font-size:1rem;transition:transform .2s}
+.arrow-icon.open{transform:rotate(90deg)}
+.pyq-body{
+  display:none;
+  padding:0 1.3rem 1.3rem;
+  border-top:1px solid var(--border);
+  background:#faf7f0;
+}
+.pyq-body.open{display:block}
+.pyq-body p{font-size:0.86rem;line-height:1.75;padding-top:1rem;color:var(--ink2)}
+
+/* BADGES */
+.b-may26{background:#fef3dc;color:#92400e;border:1px solid #fcd34d}
+.b-jan26{background:var(--blue-light);color:var(--blue);border:1px solid #bfdbfe}
+.b-may25{background:var(--green-light);color:var(--green);border:1px solid #86efac}
+.b-old{background:#f1ebe0;color:var(--muted);border:1px solid var(--border)}
+
+/* CHART BAR */
+.bar-wrap{margin:0.6rem 0}
+.bar-label{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--ink2);margin-bottom:0.3rem}
+.bar-track{height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px}
+
+/* STAT BOXES */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.8rem;margin-bottom:1.2rem}
+.stat{
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.1rem;
+  text-align:center;
+}
+.stat-num{
+  font-family:'Fraunces',serif;
+  font-size:2rem;
+  font-weight:900;
+  line-height:1;
+  color:var(--gold);
+  margin-bottom:0.3rem;
+}
+.stat-label{font-size:0.72rem;color:var(--muted);font-weight:500;letter-spacing:0.05em;text-transform:uppercase}
+
+/* TWO COL */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:640px){
+  .two{grid-template-columns:1fr}
+  .content{padding:1.2rem}
+  .hdr{padding:1.5rem}
+}
+
+/* COMPARISON */
+.vs-table{width:100%;border-collapse:collapse;font-size:0.83rem}
+.vs-table th:first-child{background:var(--ink);color:#f5f0e8}
+.vs-table th:nth-child(2){background:var(--gold);color:var(--ink)}
+.vs-table th:nth-child(3){background:var(--teal);color:#fff}
+.vs-table th{padding:0.7rem 0.9rem;font-size:0.7rem;letter-spacing:0.07em;text-transform:uppercase}
+.vs-table td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.vs-table td:first-child{font-weight:600;color:var(--ink);background:#faf7f0}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:0.75rem;
+  padding:2rem;
+  border-top:1px solid var(--border);
+  margin-top:2rem;
+}
+
+/* HIGHLIGHT IMPORTANT */
+em.imp{font-style:normal;font-weight:700;color:var(--red)}
+em.ok{font-style:normal;font-weight:700;color:var(--green)}
+em.note{font-style:normal;font-weight:700;color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-badge">✦ CA Intermediate · Advanced Accounting · Paper 1</div>
+  <h1>AS <span>18</span> — Related Party Disclosures</h1>
+  <div class="hdr-sub">
+    <span><b>Issued by</b> ICAI</span>
+    <span><b>Effective</b> 1 Apr 2001 (revised w.e.f. 2003)</span>
+    <span><b>Covers</b> All Company Enterprises</span>
+    <span><b>Latest</b> May 2026 Attempt Included</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <button class="tab-btn on" onclick="switchTab('notes',this)">📖 Full Notes</button>
+  <button class="tab-btn" onclick="switchTab('mindmap',this)">🧠 Mind Map</button>
+  <button class="tab-btn" onclick="switchTab('charts',this)">📊 Charts & Flows</button>
+  <button class="tab-btn" onclick="switchTab('pyq',this)">📝 PYQ & Answers</button>
+  <button class="tab-btn" onclick="switchTab('tips',this)">🎯 Exam Strategy</button>
+</div>
+
+<div class="content">
+
+<!-- ═══════════ NOTES ═══════════ -->
+<div class="pane on" id="pane-notes">
+
+  <div class="inner-nav">
+    <button class="inner-btn on" onclick="si('n-obj','notes',this)">Objective & Scope</button>
+    <button class="inner-btn" onclick="si('n-def','notes',this)">Definitions</button>
+    <button class="inner-btn" onclick="si('n-rp','notes',this)">Related Parties</button>
+    <button class="inner-btn" onclick="si('n-disc','notes',this)">Disclosures</button>
+    <button class="inner-btn" onclick="si('n-ex','notes',this)">Exemptions</button>
+    <button class="inner-btn" onclick="si('n-app','notes',this)">Applicability</button>
+  </div>
+
+  <!-- OBJECTIVE -->
+  <div class="inner-pane on" id="n-obj">
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-num">18</div><div class="stat-label">Accounting Standard</div></div>
+      <div class="stat"><div class="stat-num">2001</div><div class="stat-label">Effective From</div></div>
+      <div class="stat"><div class="stat-num">2003</div><div class="stat-label">Limited Revision</div></div>
+      <div class="stat"><div class="stat-num">27</div><div class="stat-label">Paragraphs</div></div>
+    </div>
+    <div class="box box-gold">
+      <strong>Objective:</strong> To disclose related party relationships and transactions so that users of financial statements can assess the effect of the relationship on the financial position and operating results of the reporting enterprise. The standard recognises that related party transactions may not be at arm's length, and their mere existence can significantly affect the reporting enterprise.
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-hdr gold">Why AS 18 is Needed</div>
+        <ul class="ul">
+          <li>Related parties may transact at non-market prices, distorting profits</li>
+          <li>Transactions may occur that would not have taken place otherwise</li>
+          <li>The mere existence of a relationship can affect the enterprise's prospects (credit, pricing, markets)</li>
+          <li>Users need complete information to make economic decisions</li>
+          <li>Prevents siphoning of funds / tunnelling / related-party fraud</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-hdr red">Entities NOT considered Related Parties (Specific Exclusions)</div>
+        <ul class="ul">
+          <li>Providers of finance (banks, NBFCs, insurance companies) — in normal course</li>
+          <li>Trade unions</li>
+          <li>Public utilities (electricity, water, telecom boards)</li>
+          <li>Government departments and regulatory bodies</li>
+          <li>Two enterprises merely because they share a common director</li>
+          <li>A single customer/supplier, even if economically dependent</li>
+          <li>Post-employment benefit plans</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box box-teal">
+      <strong>Core Principle — Substance Over Form:</strong> The standard focuses on the substance of the relationship, not merely its legal form. A related party may influence transactions even without formal control — the economic reality governs.
+    </div>
+  </div>
+
+  <!-- DEFINITIONS -->
+  <div class="inner-pane" id="n-def">
+    <div class="card">
+      <div class="card-hdr gold">All Key Definitions (Para 3 of AS 18)</div>
+      <table class="tbl">
+        <thead><tr><th>Term</th><th>Definition / Key Points</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Reporting Enterprise</strong></td>
+            <td>The enterprise whose financial statements are being considered/prepared</td>
+            <td>XYZ Ltd. whose balance sheet is being prepared</td>
+          </tr>
+          <tr>
+            <td><strong>Control</strong></td>
+            <td>(i) Ownership directly/indirectly of &gt;50% voting power, OR<br>(ii) Power to compose majority of board of directors, OR<br>(iii) Power to govern financial & operating policies under statute/agreement</td>
+            <td>A Ltd holds 55% in B Ltd → A controls B</td>
+          </tr>
+          <tr>
+            <td><strong>Significant Influence</strong></td>
+            <td>Participation in financial and/or operating policy decisions but NOT control. Presumed if ≥ 20% voting power. Can also arise through board representation, interchange of managerial personnel, policy participation, material transactions, technical information dependency</td>
+            <td>P Ltd holds 30% in Q Ltd → significant influence</td>
+          </tr>
+          <tr>
+            <td><strong>Key Management Personnel (KMP)</strong></td>
+            <td>Persons having <em>authority and responsibility</em> for planning, directing and controlling activities of the enterprise — regardless of whether they are employees. Includes MD, CEO, CFO, Whole-time Director, Manager under Companies Act</td>
+            <td>CEO, MD, CFO, COO. <strong>NOT:</strong> Non-Executive Directors</td>
+          </tr>
+          <tr>
+            <td><strong>Relative</strong></td>
+            <td>Spouse, son, daughter, brother, sister, father, mother — and their spouses. (As per Companies Act)</td>
+            <td>Wife of MD; son of CEO</td>
+          </tr>
+          <tr>
+            <td><strong>Associate</strong></td>
+            <td>Enterprise in which investor has significant influence AND which is neither subsidiary nor JV</td>
+            <td>Investor holds 35% → associate</td>
+          </tr>
+          <tr>
+            <td><strong>Joint Venture</strong></td>
+            <td>Contractual arrangement where two or more parties undertake economic activity subject to joint control</td>
+            <td>A & B jointly form C Ltd for a specific project</td>
+          </tr>
+          <tr>
+            <td><strong>Related Party Transaction</strong></td>
+            <td>Transfer of resources or obligations between related parties, regardless of whether a price is charged</td>
+            <td>Sale of goods; free use of asset; guarantee given</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box box-red">
+      <strong>Critical Distinction — KMP vs NED:</strong> A Non-Executive Director (NED) does NOT qualify as KMP under AS 18 because an NED does not have day-to-day authority/responsibility for planning, directing and controlling activities. Only executive directors (MD, whole-time directors) are KMP.
+    </div>
+  </div>
+
+  <!-- RELATED PARTIES -->
+  <div class="inner-pane" id="n-rp">
+    <div class="box box-gold">
+      <strong>When does a Related Party relationship exist?</strong> At <em>any time during the reporting period</em>, if one party can control/significantly influence the other, or if both are subject to control from the same source.
+    </div>
+    <div class="card">
+      <div class="card-hdr gold">Complete List of Related Parties (Para 3 of AS 18)</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Category</th><th>Relationship Type</th><th>Disclosure if No Transactions?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Enterprises that directly/indirectly through intermediaries <strong>control</strong> the reporting enterprise</td><td>Parent → Reporting</td><td><span class="tag tag-red">YES — Mandatory</span></td></tr>
+          <tr><td>2</td><td>Enterprises that are <strong>controlled</strong> by the reporting enterprise</td><td>Reporting → Subsidiary</td><td><span class="tag tag-red">YES — Mandatory</span></td></tr>
+          <tr><td>3</td><td>Enterprises over which the reporting enterprise has <strong>significant influence</strong></td><td>Reporting → Associate / JV</td><td><span class="tag tag-gray">NO (disclose if transactions)</span></td></tr>
+          <tr><td>4</td><td>Enterprises over which a KMP (or relative of KMP) has control/significant influence</td><td>KMP-linked entity</td><td><span class="tag tag-gray">NO (disclose if transactions)</span></td></tr>
+          <tr><td>5</td><td><strong>KMP</strong> of the reporting enterprise</td><td>KMP ↔ Enterprise</td><td><span class="tag tag-gray">NO (disclose if transactions)</span></td></tr>
+          <tr><td>6</td><td><strong>Relatives of KMP</strong></td><td>Relative ↔ Enterprise</td><td><span class="tag tag-gray">NO (disclose if transactions)</span></td></tr>
+          <tr><td>7</td><td>Individuals (not KMP) who directly/indirectly have <strong>interest giving control or significant influence</strong> + their relatives</td><td>Controlling individual</td><td>Depends on control or sig. influence</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two">
+      <div class="box box-teal">
+        <strong>Indirect Control:</strong> If A controls B and B controls C, then A also controls C. C is an indirect subsidiary of A. C must treat A (and B) as related parties.
+      </div>
+      <div class="box box-purple">
+        <strong>Common Director ≠ Related Party:</strong> Two companies having a common director are NOT automatically related parties. The director must additionally have control or significant influence over both for the relationship to arise.
+      </div>
+    </div>
+    <div class="box box-red">
+      <strong>Exam Trap — Period of Relationship:</strong> Even if the related party relationship existed only for part of the year (e.g., subsidiary sold off in October), all transactions during the period of the relationship (April–October) must be disclosed. The relationship need not exist at year-end.
+    </div>
+  </div>
+
+  <!-- DISCLOSURES -->
+  <div class="inner-pane" id="n-disc">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-hdr gold">Disclosure of Control (Para 22) — Always Required</div>
+        <div class="box box-gold">
+          Where <strong>control exists</strong> between a reporting enterprise and another enterprise, the names of related parties AND the nature of the relationship must be disclosed — <em class="imp">even if there are NO transactions</em>.
+        </div>
+        <p style="font-size:0.83rem;color:var(--muted)">This applies to the parent–subsidiary relationship regardless of whether any inter-company transactions occurred during the year.</p>
+      </div>
+      <div class="card">
+        <div class="card-hdr teal">Disclosure of Transactions (Para 23) — If Transactions Exist</div>
+        <ul class="ul">
+          <li>Name of the transacting related party</li>
+          <li>Nature of the relationship</li>
+          <li>Description of transaction type</li>
+          <li>Volume / Amount (or % of total)</li>
+          <li>Any other elements necessary for understanding</li>
+          <li>Outstanding balances at balance sheet date</li>
+          <li>Provisions for doubtful debts from related parties</li>
+          <li>Amounts written off or written back</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr gold">Types of Related Party Transactions — Full List (Para 24)</div>
+      <div class="grid3">
+        <ul class="ul">
+          <li>Purchase of goods (finished/unfinished)</li>
+          <li>Sale of goods (finished/unfinished)</li>
+          <li>Purchase of fixed assets</li>
+          <li>Sale of fixed assets</li>
+        </ul>
+        <ul class="ul">
+          <li>Rendering of services</li>
+          <li>Receiving of services</li>
+          <li>Agency arrangements</li>
+          <li>Leasing / hire purchase</li>
+        </ul>
+        <ul class="ul">
+          <li>Transfer of R&D</li>
+          <li>License agreements</li>
+          <li>Finance (loans, guarantees, collateral)</li>
+          <li>Management contracts (incl. employee deputation)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two">
+      <div class="box box-red">
+        <strong>ARM'S LENGTH ≠ NO DISCLOSURE (Critical!):</strong> AS 18 requires disclosure of related party transactions <em class="imp">regardless of whether the price charged equals the price charged to third parties</em>. The standard does not determine whether the transaction is fair — it only mandates disclosure.
+      </div>
+      <div class="box box-blue">
+        <strong>Aggregation Rules:</strong> Items of <em>similar nature</em> for the <em>same related party</em> may be disclosed in aggregate. But transactions with <em>different</em> related parties must NEVER be aggregated. If separate disclosure is necessary for understanding the FS, aggregation is not permitted even for same party.
+      </div>
+    </div>
+  </div>
+
+  <!-- EXEMPTIONS -->
+  <div class="inner-pane" id="n-ex">
+    <div class="card">
+      <div class="card-hdr red">When is AS 18 Disclosure NOT Required?</div>
+      <table class="tbl">
+        <thead><tr><th>Situation</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Intra-group transactions in Consolidated FS</strong></td><td>Eliminated on consolidation; do not appear in the consolidated statements</td></tr>
+          <tr><td><strong>State-controlled enterprises' transactions with each other</strong></td><td>AS 18 Para 27 — Govt. controls so many enterprises that blanket disclosure would be meaningless and impractical</td></tr>
+          <tr><td><strong>MSMEs (Micro, Small & Medium Enterprises)</strong></td><td>As per ICAI announcement (2024), AS 18 is not applicable in entirety to MSMEs. Non-company MSMEs are exempt from AS 18.</td></tr>
+          <tr><td><strong>Pure expense reimbursement to/from KMP</strong></td><td>Where KMP acts only as a conduit — e.g., reimburses hotel bill on behalf of company — no benefit flows to KMP, hence not a transaction with a related party</td></tr>
+          <tr><td><strong>Non-influencing relationships</strong></td><td>If influence does not actually lead to any transaction or outstanding balance, no disclosure needed (Para 18)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box box-teal">
+      <strong>Updated ICAI Position (2024):</strong> The ICAI revised its classification criteria for non-company entities. AS 18 is now <em>not applicable in its entirety to MSMEs</em>. Large non-company entities and all company entities (under Companies (AS) Rules 2021) must comply in full.
+    </div>
+  </div>
+
+  <!-- APPLICABILITY -->
+  <div class="inner-pane" id="n-app">
+    <div class="card">
+      <div class="card-hdr gold">Applicability Matrix</div>
+      <table class="tbl">
+        <thead><tr><th>Enterprise Type</th><th>Full AS 18 Applicable?</th><th>Remarks</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Listed Companies</strong></td><td><span class="tag tag-green">YES — Full</span></td><td>Companies (AS) Rules 2021 apply in entirety</td></tr>
+          <tr><td><strong>Unlisted Companies</strong></td><td><span class="tag tag-green">YES — Full</span></td><td>All companies comply fully</td></tr>
+          <tr><td><strong>Large Non-Company Entities</strong></td><td><span class="tag tag-green">YES — Full</span></td><td>Per ICAI revised criteria (FY 2024-25 onwards)</td></tr>
+          <tr><td><strong>MSMEs (Non-company)</strong></td><td><span class="tag tag-red">NO — Exempt</span></td><td>AS 18 not applicable in entirety per ICAI 2024 announcement</td></tr>
+          <tr><td><strong>Consolidated FS</strong></td><td><span class="tag tag-gold">PARTIAL</span></td><td>Intra-group transactions excluded; external related party disclosures apply</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box box-purple">
+      <strong>For CA Inter Exam:</strong> The primary context is company enterprises (following Companies AS Rules 2021) where AS 18 applies in full. Questions typically deal with identifying related parties and what must be disclosed for a company.
+    </div>
+  </div>
+
+</div><!-- /notes pane -->
+
+<!-- ═══════════ MIND MAP ═══════════ -->
+<div class="pane" id="pane-mindmap">
+  <div class="sec-hdr"><h2>AS 18 — Mind Map</h2><p>Complete visual overview of all concepts</p></div>
+
+  <div class="mm-wrap">
+    <svg viewBox="0 0 950 620" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:700px">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- BACKGROUND -->
+      <rect width="950" height="620" fill="#1a1208"/>
+      <circle cx="475" cy="310" r="200" fill="none" stroke="rgba(200,134,10,0.06)" stroke-width="60"/>
+      <circle cx="475" cy="310" r="300" fill="none" stroke="rgba(200,134,10,0.04)" stroke-width="40"/>
+
+      <!-- CENTER NODE -->
+      <rect x="355" y="265" width="240" height="90" rx="14" fill="#c8860a" filter="url(#glow)"/>
+      <rect x="358" y="268" width="234" height="84" rx="12" fill="#1a1208" stroke="#c8860a" stroke-width="2"/>
+      <text x="475" y="296" text-anchor="middle" font-family="Fraunces,serif" font-size="20" font-weight="900" fill="#f5c842">AS 18</text>
+      <text x="475" y="316" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#a09070">Related Party Disclosures</text>
+      <text x="475" y="333" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#6b5f40">CA Inter · Advanced Accounting</text>
+
+      <!-- BRANCH 1: OBJECTIVE (top-center) -->
+      <line x1="475" y1="265" x2="475" y2="168" stroke="#c8860a" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <rect x="360" y="98" width="230" height="70" rx="8" fill="#1e1810" stroke="#c8860a" stroke-width="1.5"/>
+      <text x="475" y="122" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#f5c842" letter-spacing="0.1em">OBJECTIVE</text>
+      <text x="475" y="140" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#d4c090">Disclose RP relationships &amp;</text>
+      <text x="475" y="156" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#d4c090">transactions in financial statements</text>
+
+      <!-- BRANCH 2: RELATED PARTIES (top-left) -->
+      <line x1="388" y1="280" x2="225" y2="178" stroke="#0e7490" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <rect x="50" y="85" width="280" height="145" rx="8" fill="#1e1810" stroke="#0e7490" stroke-width="1.5"/>
+      <text x="65" y="110" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#67e8f9" letter-spacing="0.1em">WHO IS A RELATED PARTY?</text>
+      <text x="65" y="128" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Parent / Subsidiary</text>
+      <text x="65" y="144" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Associate (20–50% voting)</text>
+      <text x="65" y="160" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Joint Venture / Co-venturer</text>
+      <text x="65" y="176" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Key Management Personnel (KMP)</text>
+      <text x="65" y="192" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Relatives of KMP</text>
+      <text x="65" y="208" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Entities controlled by KMP / relatives</text>
+      <text x="65" y="224" font-family="DM Sans,sans-serif" font-size="8.5" fill="#64b5c4">▸ Controlling individuals &amp; relatives</text>
+
+      <!-- BRANCH 3: KMP (top-right) -->
+      <line x1="562" y1="280" x2="725" y2="178" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <rect x="620" y="90" width="295" height="130" rx="8" fill="#1e1810" stroke="#6d28d9" stroke-width="1.5"/>
+      <text x="635" y="114" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#c4b5fd" letter-spacing="0.1em">KEY MANAGEMENT PERSONNEL</text>
+      <text x="635" y="132" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ MD / CEO / CFO / COO</text>
+      <text x="635" y="148" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Whole-time Director</text>
+      <text x="635" y="164" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Manager (under Companies Act)</text>
+      <text x="635" y="180" font-family="DM Sans,sans-serif" font-size="8.5" fill="#fca5a5">▸ NOT: Non-Executive Director (NED)</text>
+      <text x="635" y="196" font-family="DM Sans,sans-serif" font-size="8.5" fill="#fca5a5">▸ NOT: Independent Director</text>
+      <text x="635" y="212" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c4b5fd">▸ Authority + Responsibility = KMP</text>
+
+      <!-- BRANCH 4: DISCLOSURES (right) -->
+      <line x1="595" y1="310" x2="720" y2="310" stroke="#15803d" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <rect x="720" y="248" width="220" height="124" rx="8" fill="#1e1810" stroke="#15803d" stroke-width="1.5"/>
+      <text x="735" y="272" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#86efac" letter-spacing="0.1em">WHAT TO DISCLOSE?</text>
+      <text x="735" y="290" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Name of related party</text>
+      <text x="735" y="306" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Nature of relationship</text>
+      <text x="735" y="322" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Amount / Volume</text>
+      <text x="735" y="338" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Outstanding balances</text>
+      <text x="735" y="354" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Provisions / WO / WB</text>
+      <text x="735" y="368" font-family="DM Sans,sans-serif" font-size="8.5" fill="#f5c842">▸ Even at arm's length price!</text>
+
+      <!-- BRANCH 5: NOT RELATED PARTIES (left) -->
+      <line x1="355" y1="310" x2="228" y2="310" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <rect x="10" y="258" width="218" height="105" rx="8" fill="#1e1810" stroke="#b91c1c" stroke-width="1.5"/>
+      <text x="25" y="280" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#fca5a5" letter-spacing="0.1em">NOT RELATED PARTIES</text>
+      <text x="25" y="298" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Banks / NBFCs (normal course)</text>
+      <text x="25" y="314" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Public utilities (electricity, water)</text>
+      <text x="25" y="330" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Trade unions</text>
+      <text x="25" y="346" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Govt. depts &amp; regulatory bodies</text>
+      <text x="25" y="362" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Common director (alone)</text>
+
+      <!-- BRANCH 6: EXEMPTIONS (bottom-left) -->
+      <line x1="408" y1="355" x2="270" y2="455" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <rect x="60" y="435" width="270" height="105" rx="8" fill="#1e1810" stroke="#c2410c" stroke-width="1.5"/>
+      <text x="75" y="457" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#fdba74" letter-spacing="0.1em">EXEMPTIONS</text>
+      <text x="75" y="475" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Intra-group (in Consolidated FS)</text>
+      <text x="75" y="491" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Govt.-controlled enterprises (inter se)</text>
+      <text x="75" y="507" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ MSMEs — AS 18 not applicable</text>
+      <text x="75" y="523" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Pure expense reimbursement to KMP</text>
+      <text x="75" y="539" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Confidential statutory requirements</text>
+
+      <!-- BRANCH 7: CONTROL vs SI (bottom-right) -->
+      <line x1="542" y1="355" x2="670" y2="455" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <rect x="595" y="435" width="320" height="120" rx="8" fill="#1e1810" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="610" y="457" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#93c5fd" letter-spacing="0.1em">CONTROL vs SIGNIFICANT INFLUENCE</text>
+      <text x="610" y="475" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Control: &gt;50% voting / Board majority / Policy power</text>
+      <text x="610" y="491" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Sig. Influence: 20–50% OR board rep. OR policy participation</text>
+      <text x="610" y="507" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">▸ Indirect control through chain = also control</text>
+      <text x="610" y="523" font-family="DM Sans,sans-serif" font-size="8.5" fill="#f5c842">▸ Control → disclose even with NO transactions</text>
+      <text x="610" y="539" font-family="DM Sans,sans-serif" font-size="8.5" fill="#f5c842">▸ SI / KMP → disclose only if transactions exist</text>
+
+      <!-- BRANCH 8: TRANSACTIONS (bottom-center) -->
+      <line x1="475" y1="355" x2="475" y2="432" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <rect x="362" y="432" width="226" height="90" rx="8" fill="#1e1810" stroke="#9ca3af" stroke-width="1.5"/>
+      <text x="475" y="454" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#e5e7eb" letter-spacing="0.1em">TRANSACTIONS (Para 24)</text>
+      <text x="475" y="472" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">Sale/Purchase of goods &amp; assets</text>
+      <text x="475" y="488" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">Services · Loans · Guarantees</text>
+      <text x="475" y="504" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">Lease · License · R&amp;D transfers</text>
+      <text x="475" y="520" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#a09070">Management contracts</text>
+
+    </svg>
+  </div>
+
+  <div style="margin-top:1rem" class="box box-gold">
+    <strong>How to use this mind map:</strong> Start from the golden center (AS 18). Work outward to each of the 7 branches. The 2 most exam-critical branches are <em>Who is a Related Party</em> (top-left) and <em>What to Disclose</em> (right). The <em>Not Related Parties</em> branch (left) catches the most common exam errors.
+  </div>
+</div>
+
+<!-- ═══════════ CHARTS ═══════════ -->
+<div class="pane" id="pane-charts">
+  <div class="sec-hdr"><h2>Charts, Flows & Comparisons</h2><p>Visual tools for quick revision</p></div>
+
+  <div class="grid2">
+    <!-- Weightage Chart -->
+    <div class="card">
+      <div class="card-hdr gold">Topic Weightage in CA Inter PYQs (AS 18)</div>
+      <div class="bar-wrap"><div class="bar-label"><span>Identify Related Parties (practical)</span><span style="color:var(--gold);font-weight:700">38%</span></div><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--gold)"></div></div></div>
+      <div class="bar-wrap"><div class="bar-label"><span>Disclosure requirements & aggregation</span><span style="color:var(--teal);font-weight:700">22%</span></div><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--teal)"></div></div></div>
+      <div class="bar-wrap"><div class="bar-label"><span>KMP identification & transactions</span><span style="color:var(--purple);font-weight:700">18%</span></div><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--purple)"></div></div></div>
+      <div class="bar-wrap"><div class="bar-label"><span>Exemptions & exclusions</span><span style="color:var(--red);font-weight:700">12%</span></div><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--red)"></div></div></div>
+      <div class="bar-wrap"><div class="bar-label"><span>Definitions & concepts (theory)</span><span style="color:var(--green);font-weight:700">10%</span></div><div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--green)"></div></div></div>
+    </div>
+
+    <!-- Control vs SI comparison -->
+    <div class="card">
+      <div class="card-hdr gold">Control vs Significant Influence — Comparison</div>
+      <table class="vs-table">
+        <thead><tr><th>Criteria</th><th>Control</th><th>Significant Influence</th></tr></thead>
+        <tbody>
+          <tr><td>Voting Power</td><td>&gt; 50%</td><td>20% – 50%</td></tr>
+          <tr><td>Board Control</td><td>Majority composition</td><td>Representation only</td></tr>
+          <tr><td>Policy Power</td><td>Determine policies</td><td>Participate in decisions</td></tr>
+          <tr><td>Relationship</td><td>Parent → Subsidiary</td><td>Investor → Associate</td></tr>
+          <tr><td>Disclose if no tx?</td><td><strong style="color:var(--red)">YES — Mandatory</strong></td><td>No</td></tr>
+          <tr><td>Presumption at</td><td>&gt;50% voting</td><td>≥20% voting</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Decision Flow -->
+  <div class="card">
+    <div class="card-hdr gold">Decision Flow — "Is AS 18 Disclosure Required?"</div>
+    <svg viewBox="0 0 850 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;margin-top:0.5rem">
+      <!-- BOX 1 -->
+      <rect x="10" y="105" width="155" height="55" rx="6" fill="var(--gold-light)" stroke="var(--gold)" stroke-width="1.5"/>
+      <text x="88" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#92400e">Is the other party a</text>
+      <text x="88" y="141" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#92400e">related party under AS 18?</text>
+      <text x="88" y="155" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#a07030">(use the RP list)</text>
+      <!-- arrow -->
+      <line x1="165" y1="132" x2="205" y2="132" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#a)"/>
+      <!-- DIAMOND 1 -->
+      <polygon points="228,108 268,132 228,156 188,132" fill="#fef3dc" stroke="var(--gold)" stroke-width="1.5"/>
+      <text x="228" y="136" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#92400e">Y/N</text>
+      <!-- NO down -->
+      <line x1="228" y1="156" x2="228" y2="220" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="235" y="192" font-family="DM Sans,sans-serif" font-size="8" fill="#b91c1c" font-weight="700">NO</text>
+      <rect x="160" y="220" width="136" height="35" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1"/>
+      <text x="228" y="238" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#b91c1c">NO Disclosure needed</text>
+      <text x="228" y="250" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#9ca3af">Not a related party</text>
+      <!-- YES right -->
+      <line x1="268" y1="132" x2="330" y2="132" stroke="#15803d" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="299" y="126" font-family="DM Sans,sans-serif" font-size="8" fill="#15803d" font-weight="700">YES</text>
+      <!-- BOX 2 -->
+      <rect x="330" y="105" width="155" height="55" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+      <text x="408" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#14532d">Is it a CONTROL</text>
+      <text x="408" y="141" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#14532d">relationship?</text>
+      <text x="408" y="155" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#16a34a">(parent–subsidiary)</text>
+      <!-- arrow -->
+      <line x1="485" y1="132" x2="525" y2="132" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#a)"/>
+      <!-- DIAMOND 2 -->
+      <polygon points="548,108 588,132 548,156 508,132" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+      <text x="548" y="136" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#14532d">Y/N</text>
+      <!-- YES up -->
+      <line x1="548" y1="108" x2="548" y2="60" stroke="#c8860a" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="556" y="88" font-family="DM Sans,sans-serif" font-size="8" fill="#c8860a" font-weight="700">YES</text>
+      <rect x="448" y="15" width="200" height="45" rx="5" fill="#fef3dc" stroke="#c8860a" stroke-width="1.5"/>
+      <text x="548" y="33" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#92400e">ALWAYS DISCLOSE</text>
+      <text x="548" y="48" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#a07030">Name + Relationship (even if NO transactions)</text>
+      <!-- NO right from diamond 2 -->
+      <line x1="588" y1="132" x2="640" y2="132" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="614" y="126" font-family="DM Sans,sans-serif" font-size="8" fill="#6d28d9" font-weight="700">NO</text>
+      <!-- BOX 3 -->
+      <rect x="640" y="105" width="200" height="55" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+      <text x="740" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#4c1d95">Did transactions occur</text>
+      <text x="740" y="141" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#4c1d95">during the year?</text>
+      <text x="740" y="155" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#7c3aed">(any transfer of resource/obligation)</text>
+      <!-- YES down -->
+      <line x1="740" y1="160" x2="740" y2="220" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="748" y="195" font-family="DM Sans,sans-serif" font-size="8" fill="#1d4ed8" font-weight="700">YES</text>
+      <rect x="645" y="220" width="190" height="45" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="740" y="238" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#1e40af">FULL DISCLOSURE</text>
+      <text x="740" y="252" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#2563eb">Name · Amount · Outstanding · WO/WB</text>
+      <!-- NO left loop back -->
+      <line x1="840" y1="132" x2="840" y2="245" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="840" y1="245" x2="296" y2="245" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="820" y="128" font-family="DM Sans,sans-serif" font-size="8" fill="#9ca3af">NO</text>
+      <text x="500" y="260" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#9ca3af">→ No transactions + No control = No disclosure required</text>
+      <!-- Arrow marker -->
+      <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9ca3af"/></marker></defs>
+    </svg>
+  </div>
+
+  <!-- Relationship hierarchy -->
+  <div class="card">
+    <div class="card-hdr gold">Ownership Chain — Related Party Identification</div>
+    <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+      <!-- A Ltd (Parent) -->
+      <rect x="280" y="10" width="140" height="40" rx="6" fill="#1a1208" stroke="#f5c842" stroke-width="2"/>
+      <text x="350" y="28" text-anchor="middle" font-family="Fraunces,serif" font-size="13" font-weight="700" fill="#f5c842">A Ltd.</text>
+      <text x="350" y="42" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#a09070">Ultimate Parent</text>
+      <!-- lines -->
+      <line x1="350" y1="50" x2="350" y2="75" stroke="#c8860a" stroke-width="1.5"/>
+      <line x1="150" y1="75" x2="550" y2="75" stroke="#c8860a" stroke-width="1.5"/>
+      <line x1="150" y1="75" x2="150" y2="95" stroke="#c8860a" stroke-width="1.5"/>
+      <line x1="350" y1="75" x2="350" y2="95" stroke="#e0d5c0" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <line x1="550" y1="75" x2="550" y2="95" stroke="#c8860a" stroke-width="1.5"/>
+      <!-- labels on lines -->
+      <text x="240" y="68" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#c8860a">60% (Control)</text>
+      <text x="460" y="68" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#c8860a">55% (Control)</text>
+      <text x="380" y="68" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#9ca3af">30% (Sig. Inf.)</text>
+      <!-- B Ltd -->
+      <rect x="60" y="95" width="180" height="40" rx="6" fill="#ecfeff" stroke="#0e7490" stroke-width="1.5"/>
+      <text x="150" y="113" text-anchor="middle" font-family="Fraunces,serif" font-size="12" font-weight="700" fill="#0e7490">B Ltd.</text>
+      <text x="150" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#0e7490">Subsidiary of A</text>
+      <!-- C Ltd (Reporting) -->
+      <rect x="250" y="95" width="200" height="40" rx="6" fill="#1a1208" stroke="#f5c842" stroke-width="2.5"/>
+      <text x="350" y="113" text-anchor="middle" font-family="Fraunces,serif" font-size="12" font-weight="700" fill="#f5c842">C Ltd. ★</text>
+      <text x="350" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#a09070">REPORTING ENTERPRISE</text>
+      <!-- D Ltd -->
+      <rect x="460" y="95" width="180" height="40" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+      <text x="550" y="113" text-anchor="middle" font-family="Fraunces,serif" font-size="12" font-weight="700" fill="#6d28d9">D Ltd.</text>
+      <text x="550" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#6d28d9">Fellow Subsidiary of A</text>
+      <!-- Subsidiary of C -->
+      <line x1="350" y1="135" x2="350" y2="160" stroke="#c8860a" stroke-width="1.5"/>
+      <text x="390" y="150" font-family="DM Sans,sans-serif" font-size="7.5" fill="#c8860a">70% (Control)</text>
+      <rect x="270" y="160" width="160" height="35" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+      <text x="350" y="178" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#15803d">E Ltd.</text>
+      <text x="350" y="190" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#15803d">Subsidiary of C</text>
+      <!-- Legend -->
+      <text x="10" y="195" font-family="DM Sans,sans-serif" font-size="8" fill="#9ca3af">For C Ltd. — Related Parties: A Ltd. (parent) · B Ltd. (fellow subsidiary) · D Ltd. (fellow subsidiary) · E Ltd. (subsidiary) · Any KMP of C + their relatives</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ═══════════ PYQ ═══════════ -->
+<div class="pane" id="pane-pyq">
+  <div class="sec-hdr"><h2>Previous Year Questions</h2><p>With full model answers · Click any question to expand</p></div>
+
+  <div class="inner-nav">
+    <button class="inner-btn on" onclick="si('p-may26','pyq',this)">🔥 May 2026</button>
+    <button class="inner-btn" onclick="si('p-jan26','pyq',this)">Jan 2026</button>
+    <button class="inner-btn" onclick="si('p-may25','pyq',this)">May 2025</button>
+    <button class="inner-btn" onclick="si('p-classic','pyq',this)">Classic PYQs</button>
+  </div>
+
+  <div class="inner-pane on" id="p-may26">
+    <div class="box box-gold" style="margin-bottom:1rem">
+      <strong>CA Inter Advanced Accounting — May 5, 2026</strong> · Paper was moderate in difficulty, concept-driven, with strong focus on Accounting Standards. AS 18 appeared in the Accounting Standards section. Questions tested both identification of related parties and knowledge of disclosure requirements.
+    </div>
+
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag tag-gold b-may26">May 2026</span>&nbsp;Identification — Practical</div>
+          <div class="pyq-q">Alpha Ltd. holds 55% shares in Beta Ltd. Beta Ltd. holds 30% shares in Gamma Ltd. Mr. P is the Managing Director of Alpha Ltd. His son Mr. Q wholly owns Delta Ltd. As the accountant of Beta Ltd. (reporting enterprise), identify all related parties and state the disclosure requirements under AS 18.</div>
+        </div>
+        <div class="pyq-right"><div class="marks">6 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong style="color:var(--gold)">Related Parties of Beta Ltd. (Reporting Enterprise):</strong><br><br>
+          <strong>1. Alpha Ltd.</strong> — Alpha holds 55% of Beta Ltd. This constitutes <em>control</em> (>50% voting power). Alpha is the <em>parent</em> of Beta Ltd. <span class="tag tag-red">Related Party ✓</span><br><br>
+          <em>Disclosure:</em> Name (Alpha Ltd.) and nature of relationship (parent) must be disclosed even if no transactions occurred.<br><br>
+          <strong>2. Gamma Ltd.</strong> — Beta holds 30% in Gamma Ltd. This constitutes <em>significant influence</em> (20–50%). Gamma is an <em>associate</em> of Beta. <span class="tag tag-gold">Related Party ✓</span><br><br>
+          <em>Disclosure:</em> Required only if transactions occurred during the year.<br><br>
+          <strong>3. Mr. P</strong> — Mr. P is MD of Alpha Ltd. (the parent of Beta). An individual who, directly or indirectly, has an interest giving control or significant influence over the reporting enterprise is a related party. Since Mr. P controls Alpha which controls Beta, Mr. P is a related party of Beta. <span class="tag tag-gold">Related Party ✓</span><br><br>
+          <strong>4. Mr. Q</strong> — Son of Mr. P. Relative of a related party (Mr. P). <span class="tag tag-green">Related Party ✓</span><br><br>
+          <strong>5. Delta Ltd.</strong> — Wholly owned by Mr. Q (relative of Mr. P who is related party). Enterprise in which a related party's relative exercises control = related party. <span class="tag tag-green">Related Party ✓</span><br><br>
+          <strong style="color:var(--red)">Disclosure Rule:</strong> All above are related parties. Transactions (if any) with each must be disclosed separately — name, nature, amount, outstanding balance, provisions, amounts written off. Transactions with Gamma/Mr. P/Mr. Q/Delta Ltd. need disclosure only if they occurred. Alpha–Beta relationship must always be disclosed.
+        </p>
+      </div>
+    </div>
+
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag tag-gold b-may26">May 2026</span>&nbsp;Concept — Identify Related Party</div>
+          <div class="pyq-q">State with reasons whether the following constitute related parties of XYZ Ltd. under AS 18: (i) A public sector electricity board supplying power to XYZ Ltd.; (ii) A bank which has provided a term loan at commercial rate; (iii) Mr. A, a whole-time director of XYZ Ltd.; (iv) Mrs. A, wife of Mr. A, who occasionally provides consultancy services to XYZ Ltd.</div>
+        </div>
+        <div class="pyq-right"><div class="marks">4 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong>(i) Public Sector Electricity Board:</strong><br>
+          <em class="imp">NOT a related party.</em> AS 18 specifically excludes public utilities from the definition of related parties. An electricity board supplying power in the normal course of its business operations does not constitute a related party, even if XYZ Ltd. is substantially dependent on it.<br><br>
+          <strong>(ii) Bank providing term loan at commercial rate:</strong><br>
+          <em class="imp">NOT a related party.</em> Providers of finance (including banks, insurance companies, and other financial institutions) who deal with the enterprise in the normal course of their business are excluded from related party status under AS 18. The commercial rate further confirms arm's length dealing.<br><br>
+          <strong>(iii) Mr. A — Whole-time Director:</strong><br>
+          <em class="ok">IS a related party.</em> A whole-time director has authority and responsibility for planning, directing and controlling activities of the enterprise, making him a Key Management Personnel (KMP). KMP is explicitly listed as a related party under AS 18. All transactions between XYZ Ltd. and Mr. A (salary, loans, purchases, etc.) must be disclosed.<br><br>
+          <strong>(iv) Mrs. A — Wife of Mr. A:</strong><br>
+          <em class="ok">IS a related party.</em> Mrs. A is the spouse of Mr. A (KMP). She is a <em>relative</em> of a KMP under AS 18. Relatives of KMPs are related parties. Since she provides consultancy services to XYZ Ltd., this transaction must be disclosed — nature of relationship (relative of KMP), description of transaction (consultancy services), and amount paid.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner-pane" id="p-jan26">
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag tag-blue b-jan26">Jan 2026 RTP</span>&nbsp;KMP — Expense Reimbursement</div>
+          <div class="pyq-q">Mr. Rajiv, KMP of Raijada Limited, received a cheque of ₹70,000 towards reimbursement of expenses incurred on stay in hotel, conference expenses etc., visiting some meeting on behalf of the company. You are required to guide whether the above transaction is covered under AS-18.</div>
+        </div>
+        <div class="pyq-right"><div class="marks">4 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong style="color:var(--gold)">Analysis:</strong><br><br>
+          Mr. Rajiv is a KMP of Raijada Ltd. and is therefore a related party under AS 18.<br><br>
+          However, the critical question is whether the ₹70,000 received constitutes a <em>related party transaction</em>.<br><br>
+          <strong>Nature of Payment:</strong> The amount represents <em>reimbursement of actual expenses</em> (hotel, conference) incurred by Mr. Rajiv <em>on behalf of the company</em> for attending a meeting on company business. This is not a benefit flowing to Mr. Rajiv — he acted merely as a conduit/agent of the company, and the company is effectively repaying its own expense.<br><br>
+          <strong>AS 18 Position:</strong> A related party transaction involves a <em>transfer of resources or obligations</em> between related parties. In pure reimbursement, no resource is transferred to Mr. Rajiv as a benefit. The underlying expenditure is between the company and the hotel/conference organiser.<br><br>
+          <strong style="color:var(--red)">Conclusion:</strong> This transaction is <em class="imp">NOT covered under AS 18</em>. Pure reimbursement of actual expenses incurred by a KMP on behalf of the company does not constitute a related party transaction requiring disclosure.
+        </p>
+      </div>
+    </div>
+
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag tag-blue b-jan26">Jan 2026</span>&nbsp;Arm's Length Argument</div>
+          <div class="pyq-q">Arohi Ltd. sold goods to Anya Ltd. (its subsidiary) at the same price it charges to unrelated third parties. The Chief Accountant contends no disclosure is required under AS 18 since the transaction is at arm's length. Examine this contention.</div>
+        </div>
+        <div class="pyq-right"><div class="marks">4 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong style="color:var(--gold)">Facts:</strong><br>
+          Arohi Ltd. and Anya Ltd. — parent–subsidiary (related parties). Transaction: sale of goods at same price as third-party customers.<br><br>
+          <strong>Provision of AS 18:</strong><br>
+          AS 18 requires disclosure of related party transactions <em>irrespective of whether the price charged equals the price charged to third parties</em>. The standard explicitly does NOT permit non-disclosure on grounds of arm's length pricing. The standard does not determine whether transactions are at arm's length — its sole purpose is disclosure.<br><br>
+          Additionally, Para 22 requires mandatory disclosure of the parent–subsidiary relationship (name + nature) even if no transactions at all occurred.<br><br>
+          <strong style="color:var(--red)">Conclusion: The Chief Accountant is WRONG.</strong><br>
+          Arohi Ltd. must disclose in its financial statements:<br>
+          • Name: Anya Ltd. (subsidiary)<br>
+          • Nature: Parent–Subsidiary relationship<br>
+          • Transaction: Sale of goods<br>
+          • Amount: ₹ [amount]<br>
+          • Outstanding balance at year-end (if any)
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner-pane" id="p-may25">
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag tag-green b-may25">May 2025</span>&nbsp;Control Chain — R, S, T</div>
+          <div class="pyq-q">R Ltd. has 60% voting right in S Ltd. S Ltd. has 15% voting right in T Ltd. R Ltd. has 25% voting right in T Ltd. Identify related parties for S Ltd. as the reporting enterprise.</div>
+        </div>
+        <div class="pyq-right"><div class="marks">5 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong style="color:var(--gold)">Analysis for S Ltd. (Reporting Enterprise):</strong><br><br>
+          <strong>R Ltd. → S Ltd.:</strong> R Ltd. holds 60% voting right in S Ltd. — this constitutes <em>control</em> (&gt;50%). R Ltd. is the <em>parent</em> of S Ltd. <span class="tag tag-red">Related Party ✓</span><br>
+          <em>Disclosure:</em> Name and relationship mandatory even without transactions.<br><br>
+          <strong>T Ltd.:</strong><br>
+          S Ltd. holds only 15% in T Ltd. — less than 20%, so S Ltd. alone does <em>not</em> have significant influence over T Ltd.<br>
+          R Ltd. holds 25% in T Ltd. — significant influence over T Ltd. (≥20%).<br>
+          R Ltd. is the parent of S Ltd. T Ltd. is an associate of S Ltd.'s parent.<br>
+          Under AS 18, an enterprise controlled by the reporting enterprise's parent, or in which the parent has significant influence, can constitute a related party of the reporting enterprise.<br>
+          <span class="tag tag-gold">T Ltd. is a Related Party of S Ltd. ✓</span> (as it is the associate of S Ltd.'s parent, R Ltd.)<br><br>
+          <strong>Summary:</strong><br>
+          • R Ltd. — Parent (control) — mandatory disclosure<br>
+          • T Ltd. — Associate of parent R Ltd. — disclose if transactions occur
+        </p>
+      </div>
+    </div>
+
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag tag-green b-may25">May 2025</span>&nbsp;Aggregation of Disclosures</div>
+          <div class="pyq-q">A reporting enterprise sold goods worth ₹12 lakh to Subsidiary A and ₹18 lakh to Subsidiary B, both wholly-owned subsidiaries. The finance director proposes to disclose: "Sales to subsidiaries: ₹30 lakh." Is this correct? Explain the rules on aggregation under AS 18.</div>
+        </div>
+        <div class="pyq-right"><div class="marks">4 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong style="color:var(--gold)">Rules on Aggregation under AS 18:</strong><br><br>
+          AS 18 permits aggregation of disclosures of <em>similar nature items</em>, but only when aggregation does not prevent users from understanding the effect on the financial statements. However, there is a crucial restriction:<br><br>
+          <strong style="color:var(--red)">Transactions with DIFFERENT related parties cannot be aggregated.</strong> Each related party must be disclosed separately.<br><br>
+          <strong>Application to the given case:</strong><br>
+          Subsidiary A and Subsidiary B are two <em>different</em> related parties, even though both are wholly-owned subsidiaries. The finance director's proposed disclosure of "Sales to subsidiaries: ₹30 lakh" incorrectly aggregates transactions with two separate related parties.<br><br>
+          <strong>Correct Disclosure:</strong><br>
+          • Subsidiary A — Sale of goods: ₹12 lakh<br>
+          • Subsidiary B — Sale of goods: ₹18 lakh<br><br>
+          <strong>Additional Note:</strong> Even within the same related party (say, 5 separate sales to Subsidiary A during the year), those can be aggregated as "₹12 lakh" — unless separate disclosure is necessary for understanding.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner-pane" id="p-classic">
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag b-old">Classic PYQ</span>&nbsp;Maya–Sheetal–Fair–Care (Identification)</div>
+          <div class="pyq-q">Maya Ltd. holds 61% shares in Sheetal Ltd. Sheetal Ltd. holds 51% shares in Fair Ltd. Care Ltd. holds 49% shares in Fair Ltd. Identify related parties for (a) Maya Ltd., (b) Sheetal Ltd., and (c) Fair Ltd., each as reporting enterprise.</div>
+        </div>
+        <div class="pyq-right"><div class="marks">6 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong>(a) For Maya Ltd. (Reporting Enterprise):</strong><br>
+          • Sheetal Ltd. — Subsidiary (Maya holds 61% = control) <span class="tag tag-red">Related ✓</span><br>
+          • Fair Ltd. — Indirect (sub-)subsidiary via Sheetal Ltd. → Maya indirectly controls Fair Ltd. <span class="tag tag-red">Related ✓</span><br>
+          • Care Ltd. — Care holds 49% in Fair Ltd. but has NO ownership/control link to Maya. NOT related. ✗<br><br>
+          <strong>(b) For Sheetal Ltd. (Reporting Enterprise):</strong><br>
+          • Maya Ltd. — Parent (holds 61%) <span class="tag tag-red">Related ✓</span><br>
+          • Fair Ltd. — Subsidiary (Sheetal holds 51% = control) <span class="tag tag-red">Related ✓</span><br>
+          • Care Ltd. — Care holds 49% in Fair Ltd. (Sheetal's subsidiary), but Care has no direct control/influence over Sheetal. NOT related. ✗<br><br>
+          <strong>(c) For Fair Ltd. (Reporting Enterprise):</strong><br>
+          • Sheetal Ltd. — Parent (holds 51% = control) <span class="tag tag-red">Related ✓</span><br>
+          • Maya Ltd. — Ultimate parent / grandparent (indirect control through Sheetal) <span class="tag tag-red">Related ✓</span><br>
+          • Care Ltd. — Holds 49% in Fair Ltd. (≥ 20%) → <em>Significant influence</em> over Fair. Care is in the position of an investor with significant influence = related party. <span class="tag tag-gold">Related ✓</span><br><br>
+          <em style="color:var(--muted)">Key learning: 49% = significant influence (not control). The investor (Care) with significant influence is a related party of the investee (Fair). Indirect control (grandparent) also creates a related party relationship.</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag b-old">Classic PYQ</span>&nbsp;Government-Controlled Enterprises</div>
+          <div class="pyq-q">Company X and Company Y are both controlled by the State Government. Are they related parties of each other under AS 18?</div>
+        </div>
+        <div class="pyq-right"><div class="marks">3 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong style="color:var(--gold)">Answer:</strong><br><br>
+          <strong>General Rule:</strong> If two enterprises are under common control, they would normally be related parties (fellow subsidiaries under a common parent).<br><br>
+          <strong>Specific Exemption — AS 18 Para 27:</strong> AS 18 provides a specific exemption — two enterprises under the control of the <em>same state or central government</em> are <em>NOT</em> required to treat each other as related parties for disclosure purposes.<br><br>
+          <strong>Reason:</strong> The government controls a vast number of enterprises across diverse, unrelated sectors. Requiring all government-controlled enterprises to disclose transactions with each other would result in impractical, voluminous, and meaningless disclosures that would not aid financial statement users.<br><br>
+          <strong style="color:var(--green)">Conclusion:</strong> X and Y do NOT automatically become related parties under AS 18 merely because both are state-controlled enterprises. However, if there is any other basis for the relationship (e.g., cross-shareholding, common KMP with control), disclosure may still be required on those grounds.
+        </p>
+      </div>
+    </div>
+
+    <div class="pyq">
+      <div class="pyq-hdr" onclick="tpyq(this)">
+        <div>
+          <div class="pyq-attempt"><span class="tag b-old">Classic PYQ</span>&nbsp;A Ltd → B Ltd → C Ltd (Indirect Control)</div>
+          <div class="pyq-q">A Ltd. holds 75% of the voting power of B Ltd. B Ltd. owns 50% voting interest in C Ltd. A Ltd. also directly holds 25% in C Ltd. Does A Ltd. control C Ltd. or only have significant influence? What is the relationship between A Ltd. and C Ltd.?</div>
+        </div>
+        <div class="pyq-right"><div class="marks">4 Marks</div><div class="arrow-icon">▶</div></div>
+      </div>
+      <div class="pyq-body">
+        <p>
+          <strong style="color:var(--gold)">Analysis:</strong><br><br>
+          <strong>Direct holding of A in C:</strong> A Ltd. directly holds 25% in C Ltd.<br>
+          <strong>Indirect holding of A in C:</strong> A Ltd. controls B Ltd. (75%). B Ltd. holds 50% in C Ltd. Since A controls B, A's economic interest in C via B = 50% (B's entire holding, as A controls B).<br><br>
+          <strong>Under AS 18 — Control includes indirect ownership:</strong> A Ltd. controls B Ltd. (directly). B Ltd. controls C Ltd. (50%). Therefore, A Ltd. indirectly controls C Ltd. through B Ltd.<br><br>
+          Additionally, A Ltd.'s combined interest (direct 25% + indirect through controlled B) means the effective economic and voting influence of A over C is well above 50%.<br><br>
+          <strong style="color:var(--green)">Conclusion:</strong> A Ltd. <em>controls</em> C Ltd. (not merely significant influence). C Ltd. is an indirect subsidiary of A Ltd. The relationship: A Ltd. = ultimate parent; B Ltd. = intermediate parent; C Ltd. = subsidiary. All three are related parties to each other under AS 18.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TIPS ═══════════ -->
+<div class="pane" id="pane-tips">
+  <div class="sec-hdr"><h2>Exam Strategy & Key Points</h2><p>For CA Inter Advanced Accounting — AS 18</p></div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-hdr gold">The 10 Must-Know Rules (Non-Negotiable)</div>
+      <ul class="ul">
+        <li>Parent–Subsidiary: <strong>always disclose</strong> name + relationship, even with zero transactions</li>
+        <li><strong>Arm's length price ≠ exemption from disclosure</strong>. Disclose regardless of pricing</li>
+        <li>NED / Independent Director = NOT KMP. Only executive directors are KMP</li>
+        <li>Common director alone does NOT make two companies related parties</li>
+        <li>Banks, NBFCs, public utilities = NOT related parties (specific exclusion)</li>
+        <li>Government enterprises inter se = NOT automatically related parties (Para 27)</li>
+        <li>Relationship at ANY time during the year → full-year transactions must be disclosed</li>
+        <li>Different related parties — NEVER aggregate their disclosures</li>
+        <li>Pure expense reimbursement to KMP ≠ related party transaction</li>
+        <li>Intra-group transactions in Consolidated FS — no disclosure needed</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr red">10 Common Mistakes to Avoid</div>
+      <ul class="ul">
+        <li><span class="tag tag-red">✗</span> "Transaction at market rate → no AS 18 disclosure"</li>
+        <li><span class="tag tag-red">✗</span> Treating NED as KMP</li>
+        <li><span class="tag tag-red">✗</span> Treating any director as automatically related party</li>
+        <li><span class="tag tag-red">✗</span> Thinking 49% = control (it is only significant influence)</li>
+        <li><span class="tag tag-red">✗</span> "No transactions during year = no disclosure for parent–subsidiary"</li>
+        <li><span class="tag tag-red">✗</span> Aggregating Subsidiary A and Subsidiary B transactions together</li>
+        <li><span class="tag tag-red">✗</span> Treating two government companies as automatic related parties</li>
+        <li><span class="tag tag-red">✗</span> Forgetting to disclose outstanding balances at year-end</li>
+        <li><span class="tag tag-red">✗</span> Ignoring indirect control chains (A→B→C = A controls C)</li>
+        <li><span class="tag tag-red">✗</span> Forgetting relatives of KMP as related parties</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr gold">Answer Writing Structure — AS 18 Questions</div>
+    <div class="flow">
+      <div class="flow-row"><div class="flow-num">1</div><div class="flow-content"><strong>State the Facts:</strong> Identify all parties, their shareholding percentages, and roles (KMP, relative, etc.)</div></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row"><div class="flow-num">2</div><div class="flow-content"><strong>State the Applicable Provision:</strong> Quote the definition — "AS 18 defines control as ownership of &gt;50% voting power..." or "KMP means persons having authority and responsibility for..."</div></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row"><div class="flow-num">3</div><div class="flow-content"><strong>Apply:</strong> Apply the provision to each party/fact systematically</div></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row"><div class="flow-num">4</div><div class="flow-content"><strong>Conclude:</strong> "X is / is not a related party under AS 18 because..."</div></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row"><div class="flow-num">5</div><div class="flow-content"><strong>State Disclosure Requirement:</strong> What must be disclosed — name, nature, amount, outstanding, provisions, WO/WB. Always note if disclosure is mandatory even without transactions (parent–subsidiary).</div></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="card-hdr purple">Memory Aid — "KASAJ + R"</div>
+      <div class="box box-purple">
+        <strong style="font-size:1.1rem">K</strong> — Key Management Personnel<br>
+        <strong style="font-size:1.1rem">A</strong> — Associates (20–50%)<br>
+        <strong style="font-size:1.1rem">S</strong> — Subsidiaries (&gt;50%)<br>
+        <strong style="font-size:1.1rem">A</strong> — Affiliates (KMP-controlled entities)<br>
+        <strong style="font-size:1.1rem">J</strong> — Joint Ventures<br>
+        <strong style="font-size:1.1rem">+ R</strong> — Relatives of KMP
+      </div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem">Cover all 6 buckets in identification questions. Don't miss "R" — relatives are a common exam catch.</p>
+    </div>
+    <div class="card">
+      <div class="card-hdr gold">May 2026 Exam Trend</div>
+      <ul class="ul">
+        <li>Questions focused on <strong>practical identification</strong> of related parties from a given shareholding structure</li>
+        <li>Concept-based questions on what qualifies as KMP and what doesn't</li>
+        <li>Testing knowledge of specific exclusions (banks, public utilities)</li>
+        <li>MCQs in the objective section tested control thresholds (20%, 50%) and KMP definition</li>
+        <li>Paper was <strong>predictable</strong> — students who practiced RTPs and past papers had a clear advantage</li>
+        <li>AS 18 typically carries 4–6 marks in the descriptive section</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr teal">Quick Revision Checklist — Day Before Exam</div>
+    <div class="grid3">
+      <div class="box box-teal" style="font-size:0.82rem">
+        <strong>Control:</strong> &gt;50% voting OR board majority OR policy power. Mandatory disclosure even without transactions.
+      </div>
+      <div class="box box-gold" style="font-size:0.82rem">
+        <strong>Significant Influence:</strong> 20–50% or board/policy participation. Disclose only if transactions occurred.
+      </div>
+      <div class="box box-purple" style="font-size:0.82rem">
+        <strong>KMP:</strong> MD, CEO, CFO, WTD, Manager. NOT NED, NOT Independent Director.
+      </div>
+      <div class="box box-red" style="font-size:0.82rem">
+        <strong>Arm's Length:</strong> Does NOT exempt from disclosure. AS 18 only requires disclosure, not assessment of fairness.
+      </div>
+      <div class="box box-green" style="font-size:0.82rem">
+        <strong>Aggregation:</strong> Same party + similar items = can aggregate. Different parties = NEVER aggregate.
+      </div>
+      <div class="box box-blue" style="font-size:0.82rem">
+        <strong>Exemptions:</strong> Consolidated FS (intra-group), Govt. enterprises inter se, MSMEs, pure expense reimbursement.
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  AS 18 — Related Party Disclosures · CA Intermediate Advanced Accounting · Comprehensive Study Material<br>
+  Includes Jan 2026 RTP, May 2026 Attempt Coverage · Based on ICAI Study Material & Companies (AS) Rules 2021
+</div>
+
+<script>
+function switchTab(id, btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pane-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function si(id, parentId, btn){
+  const parent = document.getElementById('pane-'+parentId);
+  parent.querySelectorAll('.inner-pane').forEach(p=>p.classList.remove('on'));
+  parent.querySelectorAll('.inner-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+function tpyq(hdr){
+  const body=hdr.nextElementSibling;
+  const arrow=hdr.querySelector('.arrow-icon');
+  const isOpen=body.classList.contains('open');
+  document.querySelectorAll('.pyq-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.arrow-icon').forEach(a=>a.classList.remove('open'));
+  if(!isOpen){body.classList.add('open');arrow.classList.add('open')}
+}
+</script>
+</body>
+</html>
